@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Register - Project Logger</title>
+  </head>
+  <body>
+    <h1>Register New User</h1>
+
+    <form action="/register" method="post">
+      <input
+        type="text"
+        name="username"
+        placeholder="4-letter username"
+        pattern="[A-Za-z]{4}"
+        title="Exactly 4 letters"
+        required
+      />
+      <input
+        type="text"
+        name="pin"
+        placeholder="4-digit PIN"
+        pattern="[0-9]{4}"
+        title="Exactly 4 digits"
+        required
+      />
+      <button type="submit">Register</button>
+    </form>
+
+    <p><a href="/">← Back to Login</a></p>
+  </body>
+</html>

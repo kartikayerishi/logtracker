@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Room {{ room_key }}</title>
+    <!-- <style>
+      body {
+        margin: 0;
+        padding-bottom: 70px;
+      }
+      .logs-container {
+        padding: 20px;
+        max-height: calc(100vh - 150px);
+        overflow-y: auto;
+      }
+      .centered {
+        text-align: center;
+      }
+      .input-form {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        padding: 10px;
+        border-top: 1px solid black;
+        background-color: white;
+      }
+      .message-input {
+        width: 80%;
+        padding: 8px;
+        font-size: 20px;
+      }
+      .send-button {
+        padding: 8px 15px;
+      }
+    </style> -->
+  </head>
+  <body>
+    <h1 class="centered">
+      Room: {{ room_key }}{% if room_name %} - {{ room_name }}{% endif %}
+    </h1>
+    <p class="centered">
+      Logged in as: <strong>{{ username }}</strong> |
+      <a href="/dashboard">Dashboard</a> | <a href="/logout">Logout</a>
+    </p>
+
+    <h3>Logs Issued</h3>
+    <div class="logs-container">
+      {% if logs %} {% for log in logs %}
+      <p>
+        <span style="font-weight: bolder">{{ log['author_name'] }}</span>: {{
+        log['content'] }}<br />
+        <small>
+          {{ log['ist_time'] }}
+          <strong>{{ room_key }}.{{ loop.index }}</strong>
+        </small>
+      </p>
+      <hr />
+      {% endfor %} {% else %}
+      <p>No logs yet. Add the first one!</p>
+      {% endif %}
+    </div>
+
+    <div class="input-form">
+      <form action="/add-log/{{ room_key }}" method="post">
+        <input
+          type="text"
+          name="content"
+          placeholder="Type message and press Enter"
+          class="message-input"
+          required
+        />
+        <button type="submit" class="send-button">Send</button>
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Research Logtracker</title>
+    <style></style>
+  </head>
+  <body>
+    <h1>Research Logtracker</h1>
+
+    <h3>Login</h3>
+    <form action="/login" method="post">
+      <input
+        type="text"
+        name="username"
+        placeholder="USERNAME"
+        pattern="[A-Za-z]{4}"
+        required
+      />
+      <input
+        type="text"
+        name="pin"
+        placeholder="4-digit PIN"
+        pattern="[0-9]{4}"
+        required
+      />
+      <button type="submit">Login</button>
+    </form>
+
+    <p>New user? <a href="/register">Register here</a></p>
+    <p>
+      Project credits: <a href="x.com/AindrastraOne">Kartikaye Rishi</a> and
+      <a href="x.com/sheis4vi">Charvi Pant</a>
+    </p>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Dashboard</title>
+  </head>
+  <body>
+    <h1>Welcome, {{ username }}!</h1>
+    <a href="/logout">Logout</a>
+
+    <h3>Create New Room</h3>
+    <form action="/create-room" method="post">
+      <input type="text" name="room_name" placeholder="Room name (optional)" />
+      <button type="submit">Create Room</button>
+    </form>
+
+    <h3>Join Existing Room</h3>
+    <form action="/join-room" method="post">
+      <input
+        type="text"
+        name="room_key"
+        placeholder="Enter 4-digit room PIN"
+        pattern="[0-9]{4}"
+        required
+      />
+      <button type="submit">Join Room</button>
+    </form>
+
+    <h3>Your Rooms</h3>
+    {% if user_rooms %} {% for room in user_rooms %}
+    <p>
+      <a href="/r/{{ room.room_key }}"
+        >R{{ room.room_key }}{% if room.room_name %} - {{ room.room_name }}{%
+        endif %}</a
+      >
+    </p>
+    {% endfor %} {% else %}
+    <p>No rooms yet. Create or join one!</p>
+    {% endif %}
+  </body>
+</html>
